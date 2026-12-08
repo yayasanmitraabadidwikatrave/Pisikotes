@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Cek Status Tes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;background:linear-gradient(135deg,#e7f8ec,#c9efd5);color:#173b27}
+.card{width:min(100%,520px);background:#fff;border-radius:24px;padding:32px 24px;text-align:center;
+box-shadow:0 14px 40px rgba(20,90,45,.15)}
+h1{font-size:clamp(28px,7vw,40px);color:#126b35;margin:0 0 12px}
+.intro{font-size:17px;line-height:1.5;margin:0 0 25px}
+label{display:block;text-align:left;font-weight:bold;margin-bottom:9px}
+input{width:100%;padding:16px;border:2px solid #c9dfd0;border-radius:12px;font-size:17px}
+input:focus{outline:2px solid #168b43;border-color:#168b43}
+button{width:100%;margin-top:16px;padding:17px;border:0;border-radius:12px;background:#168b43;
+color:white;font-size:18px;font-weight:bold;cursor:pointer}
+button:hover{background:#0f7336}
+#error{display:none;color:#b42318;font-size:14px;margin:14px 0 0}
+#result{display:none;margin-top:26px;padding-top:24px;border-top:1px solid #e3eee7}
+.check{width:132px;height:132px;border-radius:50%;margin:0 auto 20px;background:#18a64b;color:white;
+display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:bold;
+box-shadow:0 8px 22px rgba(24,166,75,.25)}
+.success{font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.2;color:#12813a;margin:0}
+.name{font-size:18px;color:#345b42;margin:13px 0}
+.disclaimer{font-size:12px;color:#687b6e;line-height:1.5;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>PORTAL CEK STATUS TES</h1>
+  <p class="intro">Masukkan nama lengkap sesuai data, kemudian klik tombol cek status.</p>
+  <form id="formCek">
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" type="text" value="Mayang Adi Julia Saputri"
+      placeholder="Masukkan nama lengkap" autocomplete="name" required>
+    <button type="submit">CEK STATUS TES</button>
+  </form>
+  <p id="error" role="alert">Nama tidak sesuai. Silakan periksa kembali penulisannya.</p>
+  <section id="result" aria-live="polite">
+    <div class="check" aria-label="Tanda centang">✓</div>
+    <p class="success">SELAMAT<br>ANDA LULUS TES</p>
+    <p class="name" id="namaHasil"></p>
+    <p class="disclaimer">SIMULASI / DEMO — bukan pengumuman kelulusan resmi dari penyelenggara tes.</p>
+  </section>
+</main>
+<script>
+const namaResmi = "mayang adi julia saputri";
+document.getElementById("formCek").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const nama = document.getElementById("nama").value.trim();
+  const cocok = nama.toLocaleLowerCase("id-ID") === namaResmi;
+  document.getElementById("error").style.display = cocok ? "none" : "block";
+  document.getElementById("result").style.display = cocok ? "block" : "none";
+  if (cocok) {
+    document.getElementById("namaHasil").textContent = nama;
+    document.getElementById("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+});
+</script>
+</body>
+</html>
