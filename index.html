@@ -2,62 +2,180 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portal Cek Status Tes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSIKOTES HITACHI ASTEMO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:22px;display:flex;align-items:center;justify-content:center;
-font-family:Arial,sans-serif;background:linear-gradient(135deg,#e7f8ec,#c9efd5);color:#173b27}
-.card{width:min(100%,520px);background:#fff;border-radius:24px;padding:32px 24px;text-align:center;
-box-shadow:0 14px 40px rgba(20,90,45,.15)}
-h1{font-size:clamp(28px,7vw,40px);color:#126b35;margin:0 0 12px}
-.intro{font-size:17px;line-height:1.5;margin:0 0 25px}
-label{display:block;text-align:left;font-weight:bold;margin-bottom:9px}
-input{width:100%;padding:16px;border:2px solid #c9dfd0;border-radius:12px;font-size:17px}
-input:focus{outline:2px solid #168b43;border-color:#168b43}
-button{width:100%;margin-top:16px;padding:17px;border:0;border-radius:12px;background:#168b43;
-color:white;font-size:18px;font-weight:bold;cursor:pointer}
-button:hover{background:#0f7336}
-#error{display:none;color:#b42318;font-size:14px;margin:14px 0 0}
-#result{display:none;margin-top:26px;padding-top:24px;border-top:1px solid #e3eee7}
-.check{width:132px;height:132px;border-radius:50%;margin:0 auto 20px;background:#18a64b;color:white;
-display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:bold;
-box-shadow:0 8px 22px rgba(24,166,75,.25)}
-.success{font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.2;color:#12813a;margin:0}
-.name{font-size:18px;color:#345b42;margin:13px 0}
-.disclaimer{font-size:12px;color:#687b6e;line-height:1.5;margin-top:18px}
+:root{--green:#a90024;--green2:#c01836;--bg:#f7f5f5;--ink:#252125;--muted:#70666a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#fff,#f7eeee);color:#252125;padding:28px 18px;text-align:center;border-bottom:4px solid #b20b2b}
+.brand-logo{display:block;width:min(250px,68vw);height:auto;margin:0 auto 14px}
+header h1{color:#a90024}
+header p{color:#5f5559}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,38px)}header p{margin:0}
+main{max-width:900px;margin:24px auto;padding:0 14px 40px}
+.notice{background:#e7f3eb;border-left:4px solid var(--green2);padding:14px 16px;border-radius:8px;margin-bottom:20px}.warning{background:#fff1f0;border:1px solid #efb4ae;border-left:5px solid #c62828;color:#8f1d18;padding:14px 16px;border-radius:8px;margin:0 0 18px;font-weight:600}
+.section-title{margin:28px 0 14px;color:var(--green);font-size:21px}
+.question{background:white;border:1px solid #e0e9e2;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 2px 8px #173b2410}
+.question h3{font-size:16px;margin:0 0 12px}
+.options{display:grid;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #e4ebe5;border-radius:8px;cursor:pointer}
+.option:hover{background:#fff6f7;border-color:#d9a4af}
+.option input{margin-top:4px;accent-color:var(--green);flex-shrink:0}
+/* Penghambat penyalinan sederhana; bukan perlindungan screenshot */
+body{ -webkit-user-select:none; user-select:none }
+input,textarea{ -webkit-user-select:text; user-select:text }
+body:after{content:"HITACHI ASTEMO • LATIHAN PSIKOTES";position:fixed;z-index:20;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);white-space:nowrap;font-size:clamp(22px,4vw,48px);font-weight:800;letter-spacing:2px;color:rgba(169,0,36,.075)}
+@media print{body{display:none!important}}
+.profile{background:white;border:1px solid #e0e9e2;border-radius:12px;padding:18px;margin:18px 0}
+.profile h2{margin:0 0 14px;color:var(--green);font-size:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{display:block;font-weight:600;font-size:14px}
+.fields input{width:100%;padding:12px;border:1px solid #ccd9cf;border-radius:8px;margin-top:5px;font-size:15px}
+.submit{width:100%;border:0;background:var(--green);color:#fff;font-weight:700;font-size:17px;padding:15px;border-radius:10px;cursor:pointer;margin-top:14px}
+.submit:hover{background:#105537}.small{color:var(--muted);font-size:13px;margin-top:10px}
+.success-message{display:none;margin-top:14px;padding:14px 16px;border-radius:9px;background:#e8f5ec;border:1px solid #a8d5b5;color:#155d35;font-weight:600}
+@media(max-width:600px){.fields{grid-template-columns:1fr}main{margin-top:16px}.question{padding:15px}}
 </style>
 </head>
 <body>
-<main class="card">
-  <h1>PORTAL CEK STATUS TES</h1>
-  <p class="intro">Masukkan nama lengkap sesuai data, kemudian klik tombol cek status.</p>
-  <form id="formCek">
-    <label for="nama">Nama lengkap</label>
-    <input id="nama" type="text" value="Mayang Adi Julia Saputri"
-      placeholder="Masukkan nama lengkap" autocomplete="name" required>
-    <button type="submit">CEK STATUS TES</button>
+<header>
+  <img class="brand-logo" src="https://www.astemo.com/en/assets/images/corporate/brand/logo_astemo.png" alt="Logo Astemo" onerror="this.style.display='none'">
+  <h1>PSIKOTES HITACHI ASTEMO</h1>
+  <p>Latihan kemampuan verbal, analogi, aritmatika, dan matematika dasar</p>
+</header>
+<main>
+  <div class="warning"><strong>PERINGATAN:</strong> Jangan menyebarkan link maupun isi soal psikotes ini tanpa izin. Setiap pelanggaran dapat dikenakan konsekuensi hukum sesuai peraturan perundang-undangan yang berlaku.
+  <br><br><strong>PERLINDUNGAN:</strong> Penyalinan teks, klik kanan, dan pencetakan dibatasi. Tangkapan layar tetap dapat dilakukan melalui fitur perangkat.</div>
+  <div class="notice"><strong>Petunjuk pengerjaan:</strong> Isi identitas, baca setiap soal dengan teliti, lalu pilih satu jawaban untuk setiap nomor. Tidak ada kunci jawaban atau pembahasan yang ditampilkan pada halaman ini.</div>
+  <form id="quizForm">
+    <section class="profile">
+      <h2>Data Peserta</h2>
+      <div class="fields">
+        <label>Nama lengkap
+          <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+        </label>
+        <label>Nomor HP
+          <input type="tel" id="hp" name="hp" required placeholder="Masukkan nomor HP">
+        </label>
+        <label>Email peserta (opsional)
+          <input type="email" id="emailPeserta" name="emailPeserta" placeholder="nama@email.com">
+        </label>
+      </div>
+    </section>
+    <div id="questions"></div>
+    <button class="submit" type="submit">Kirim Jawaban</button>
+    <div id="successMessage" class="success-message" role="status" aria-live="polite">✓ Berhasil! Jawaban Anda sudah disiapkan. Silakan tekan tombol <strong>Kirim</strong> pada aplikasi email untuk menyelesaikan pengiriman. Formulir ini dikunci pada browser/perangkat ini setelah digunakan.</div>
+    <p class="small">Saat tombol diklik, aplikasi email akan terbuka dengan jawaban yang disusun untuk recrutmenhrastemo@gmail.com. Tekan tombol Kirim di aplikasi email untuk menyelesaikan pengiriman. Formulir hanya dapat digunakan sekali pada browser/perangkat yang sama.</p>
   </form>
-  <p id="error" role="alert">Nama tidak sesuai. Silakan periksa kembali penulisannya.</p>
-  <section id="result" aria-live="polite">
-    <div class="check" aria-label="Tanda centang">✓</div>
-    <p class="success">SELAMAT<br>ANDA LULUS TES</p>
-    <p class="name" id="namaHasil"></p>
-    <p class="disclaimer">SIMULASI / DEMO — bukan pengumuman kelulusan resmi dari penyelenggara tes.</p>
-  </section>
 </main>
 <script>
-const namaResmi = "mayang adi julia saputri";
-document.getElementById("formCek").addEventListener("submit", function(event) {
-  event.preventDefault();
-  const nama = document.getElementById("nama").value.trim();
-  const cocok = nama.toLocaleLowerCase("id-ID") === namaResmi;
-  document.getElementById("error").style.display = cocok ? "none" : "block";
-  document.getElementById("result").style.display = cocok ? "block" : "none";
-  if (cocok) {
-    document.getElementById("namaHasil").textContent = nama;
-    document.getElementById("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+const sections = [
+{title:"1. Tes Psikotes Sinonim dan Antonim", questions:[
+["Sinonim dari kata “abstrak” adalah…",["Nyata","Kabur","Konkrit","Teoretis"]],
+["Antonim dari kata “objektif” adalah…",["Netral","Adil","Subjektif","Rasional"]],
+["Sinonim dari kata “vital” adalah…",["Penting","Mati","Sepele","Biasa"]],
+["Antonim dari kata “ekspansif” adalah…",["Meluas","Kaku","Terbatas","Terbuka"]],
+["Sinonim dari kata “resesi” adalah…",["Kemajuan","Pemulihan","Krisis","Perkembangan"]],
+["Antonim dari kata “progresif” adalah…",["Inovatif","Stagnan","Aktif","Cepat"]],
+["Sinonim dari kata “intensif” adalah…",["Cepat","Ringan","Mendalam","Sederhana"]],
+["Antonim dari kata “loyal” adalah…",["Taat","Setia","Khianat","Jujur"]],
+["Sinonim dari kata “global” adalah…",["Luas","Umum","Internasional","Lokal"]],
+["Antonim dari kata “minimal” adalah…",["Sedikit","Sederhana","Maksimal","Lumayan"]]
+]},
+{title:"2. Tes Psikotes Analogi dan Pengelompokan Kata", questions:[
+["Dokter : Pasien = Guru : …",["Murid","Buku","Sekolah","Pelajaran"]],
+["Pisau : Tajam = Kapas : …",["Putih","Lembut","Ringan","Kecil"]],
+["Mobil : Jalan = Kapal : …",["Darat","Sungai","Laut","Dermaga"]],
+["Api : Panas = Es : …",["Dingin","Beku","Cair","Air"]],
+["Matahari : Siang = Bulan : …",["Terang","Malam","Bintang","Awan"]],
+["Kucing, Harimau, Singa, Sapi. Manakah yang berbeda?",["Kucing","Harimau","Sapi","Singa"]],
+["Meja, Kursi, Sofa, Piring. Manakah yang berbeda?",["Meja","Kursi","Sofa","Piring"]],
+["Melati : Putih = Mawar : …",["Merah","Harum","Tajam","Indah"]],
+["Ayam, Itik, Angsa, Kambing. Manakah yang berbeda?",["Ayam","Itik","Angsa","Kambing"]],
+["Pensil : Tulis = Gunting : …",["Kertas","Gunting","Potong","Tajam"]]
+]},
+{title:"3. Tes Psikotes Aritmatika", questions:[
+["(125 + 75)² = …",["40.000","10.000","20.000","25.000"]],
+["0,4² = …",["0,08","0,16","0,4","0,014","0,064"]],
+["3² + 4² = …",["25","12","17","16","9"]],
+["12% dari 250 = …",["30","25","22","28","35"]],
+["6 berapa persen dari 40?",["0,15","15","1,5","0,6","60"]],
+["0,25 × 0,4 = …",["0,01","0,1","0,4","0,12","0,125"]],
+["Jika x = 5 dan y = 2, maka x² + y² = …",["29","25","14","30","28"]],
+["(300 – 75)² = …",["5.625","50.625","75.625","225.625","300.625"]],
+["15% dari 1.200 = …",["120","180","160","150","100"]],
+["10% dari 0,5 = …",["0,05","0,5","0,005","0,25","5"]]
+]},
+{title:"4. Tes Psikotes Matematika Dasar", questions:[
+["Jika harga diskon 20% dari Rp150.000, maka harga akhirnya adalah…",["Rp120.000","Rp125.000","Rp130.000","Rp135.000"]],
+["¼ + ½ = …",["¾","⅔","½","1"]],
+["Jika 4 orang dapat menyelesaikan sebuah pekerjaan dalam 18 hari, berapa hari yang dibutuhkan jika pekerjanya menjadi 6 orang?",["10 hari","12 hari","14 hari","16 hari"]],
+["Jika 2 buku seharga Rp40.000, maka harga 5 buku adalah…",["Rp80.000","Rp90.000","Rp100.000","Rp120.000"]],
+["5/8 – 1/4 = …",["3/4","1/2","3/8","5/4"]],
+["3:2 adalah perbandingan jumlah pensil Andi dan Budi. Jika Andi punya 12 pensil, maka Budi punya…",["8","6","4","10"]],
+["Sebuah barang mengalami kenaikan harga dari Rp80.000 menjadi Rp100.000. Persentase kenaikannya adalah…",["20%","25%","30%","40%"]],
+["Sebuah proyek bisa selesai oleh 5 orang dalam 20 hari. Jika dikerjakan oleh 10 orang, berapa hari yang dibutuhkan?",["5 hari","10 hari","15 hari","20 hari"]],
+["Uang Rp250.000 dibagi rata untuk 5 orang. Tiap orang mendapat…",["Rp40.000","Rp45.000","Rp50.000","Rp55.000"]],
+["20% dari 300 + 10% dari 200 = …",["80","70","60","90"]]
+]}
+];
+const container=document.getElementById("questions");
+let number=1;
+sections.forEach(section=>{
+  const heading=document.createElement("h2"); heading.className="section-title"; heading.textContent=section.title; container.appendChild(heading);
+  section.questions.forEach(([question,options])=>{
+    const card=document.createElement("article"); card.className="question";
+    const h=document.createElement("h3"); h.textContent=number+". "+question; card.appendChild(h);
+    const group=document.createElement("div"); group.className="options";
+    options.forEach((option,index)=>{
+      const label=document.createElement("label"); label.className="option";
+      const radio=document.createElement("input"); radio.type="radio"; radio.name="q"+number; radio.value=String.fromCharCode(65+index); radio.required=true;
+      const span=document.createElement("span"); span.textContent=String.fromCharCode(65+index)+". "+option;
+      label.append(radio,span); group.appendChild(label);
+    });
+    card.appendChild(group); container.appendChild(card); number++;
+  });
+});
+const quizForm=document.getElementById("quizForm");
+const USED_KEY="hitachi_astemo_psikotes_used_v1";
+function lockQuizForm(){
+  quizForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+  const msg=document.getElementById("successMessage");
+  msg.style.display="block";
+  msg.textContent="Formulir ini sudah pernah digunakan pada browser/perangkat ini. Pengisian ulang dikunci.";
+  const note=document.querySelector(".small");
+  if(note) note.textContent="Jika Anda perlu mengulang tes, hubungi pengelola untuk mendapatkan akses baru.";
+}
+if(localStorage.getItem(USED_KEY)==="1") lockQuizForm();
+quizForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(localStorage.getItem(USED_KEY)==="1"){lockQuizForm();return;}
+  if(!this.reportValidity()) return;
+  const nama=document.getElementById("nama").value.trim();
+  const hp=document.getElementById("hp").value.trim();
+  const email=document.getElementById("emailPeserta").value.trim();
+  let body="HASIL JAWABAN PSIKOTES\n\nNama: "+nama+"\nNo. HP: "+hp+"\nEmail peserta: "+(email||"-")+"\n\n";
+  for(let i=1;i<=40;i++){
+    const selected=this.querySelector('input[name="q'+i+'"]:checked');
+    body+=i+". "+(selected?selected.value:"Belum dijawab")+"\n";
   }
+  const subject="Hasil Psikotes - "+nama;
+  localStorage.setItem(USED_KEY,"1");
+  document.getElementById("successMessage").style.display="block";
+  document.getElementById("successMessage").scrollIntoView({behavior:"smooth",block:"center"});
+  quizForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+  window.location.href="mailto:recrutmenhrastemo@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
+// Pembatasan ringan untuk mengurangi penyalinan biasa. Tidak dapat mencegah screenshot OS.
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("copy", e => { e.preventDefault(); });
+document.addEventListener("cut", e => { e.preventDefault(); });
+document.addEventListener("selectstart", e => {
+  if (!e.target.closest("input, textarea")) e.preventDefault();
+});
+document.addEventListener("keydown", e => {
+  const key=e.key.toLowerCase();
+  if ((e.ctrlKey||e.metaKey) && ["c","x","u","s","p","a"].includes(key)) e.preventDefault();
 });
 </script>
 </body>
